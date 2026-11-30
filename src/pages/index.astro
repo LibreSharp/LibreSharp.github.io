@@ -1,9 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import { CATEGORIES } from "../lib/categories";
-import { getPackages, realAlternatives } from "../lib/data";
+import { getApps, getPackages, getTemplates, realAlternatives } from "../lib/data";
 import { formatDownloads, getNuGetStats } from "../lib/nuget";
-import { formatChanged, needsChecking } from "../lib/site";
+import { formatChanged, needsChecking, SITE } from "../lib/site";
 
 const packages = await getPackages();
 const rows = await Promise.all(
@@ -24,28 +24,83 @@ const rows = await Promise.all(
   }),
 );
 rows.sort((a, b) => b.downloadsRaw - a.downloadsRaw);
+
+const [templates, apps] = await Promise.all([getTemplates(), getApps()]);
+const totalDownloads = rows.reduce((n, r) => n + r.downloadsRaw, 0);
+const altCount = rows.reduce((n, r) => n + r.alts.length, 0);
+const byCategory = Object.entries(CATEGORIES)
+  .map(([key, c]) => ({ key, label: c.label, count: packages.filter((p) => p.category === key).length }))
+  .filter((c) => c.count > 0);
 ---
 
 <Base>
-  <section class="hero">
-    <h1>.NET packages that stopped being free, and what to use instead</h1>
-    <p class="lead">
-      Some popular open source .NET libraries have moved to commercial licences or paid models.
-      This free list shows what changed, the last free version, and the free alternatives:
-      community forks, replacements, and features built into .NET.
+  <section class="home-hero">
+    <h1>
+      <span class="name">LibreSharp</span>
+      <span class="text">.NET packages that stopped being free, and what to use instead</span>
+    </h1>
+    <p class="tagline">
+      What changed, the last free version, and the free alternatives: community forks,
+      replacements and features built into .NET.
     </p>
-    <p class="muted">
+    <div class="actions">
+      <a class="btn btn-brand" href="#packages">Browse packages</a>
+      <a class="btn btn-alt" href="/templates/">Compare templates</a>
+      <a class="btn btn-alt" href="/apps/">Find .NET apps</a>
+    </div>
+
+    <dl class="stats">
+      <div><dt>packages tracked</dt><dd>{packages.length}</dd></div>
+      <div><dt>free alternatives listed</dt><dd>{altCount}</dd></div>
+      {totalDownloads > 0 && <div><dt>NuGet downloads affected</dt><dd>{formatDownloads(totalDownloads)}</dd></div>}
+      <div><dt>templates compared</dt><dd>{templates.length}</dd></div>
+    </dl>
+    <div
+      class="change-bar"
+      role="img"
+      aria-label={`Packages by type of change: ${byCategory.map((c) => `${c.label} ${c.count}`).join(", ")}`}
+    >
+      {byCategory.map((c) => (
+        <span data-category={c.key} style={`flex-grow: ${c.count}`} title={`${c.label}: ${c.count}`} />
+      ))}
+    </div>
+  </section>
+
+  <div class="cards">
+    <a class="card" href="/templates/">
+      <h2>Free templates</h2>
+      <p>{templates.length} free .NET starter templates compared feature by feature, before you buy a paid kit.</p>
+      <span class="more">Compare templates →</span>
+    </a>
+    <a class="card" href="/popular/">
+      <h2>Popular projects</h2>
+      <p>The most downloaded community .NET projects on NuGet, Many are kept going by a handful of volunteers.</p>
+      <span class="more">See the list →</span>
+    </a>
+    <a class="card" href="/apps/">
+      <h2>Open source apps</h2>
+      <p>{apps.length} complete apps built with .NET that you can run, study or build on.</p>
+      <span class="more">Browse apps →</span>
+    </a>
+    <a class="card card-own" href={SITE.saasStarter}>
+      <h2>LibreSharp SaaS Starter</h2>
+      <p>Our free dotnet new template for a SaaS app, using only free, open source .NET packages.</p>
+      <span class="more">Read the docs →</span>
+    </a>
+  </div>
+
+  <section class="intro">
+    <h2>Why this list exists</h2>
+    <p>
+      Some popular open source .NET libraries have moved to commercial licences or paid models.
       We are not against maintainers getting paid. Open source maintenance is real work. If a paid
       licence is right for your team, buy it. This list exists so everyone, including students,
       small teams and non-profits, knows their options.
     </p>
-    <p>
-      Looking for a starter template? See <a href="/templates/">free .NET templates compared</a>.
-      Or browse <a href="/apps/">open source apps built with .NET</a>.
-    </p>
   </section>
 
-  <section>
+  <section id="packages">
+    <h2>Packages</h2>
     <div class="filters">
       <input id="q" type="search" placeholder="Search packages or alternatives…" aria-label="Search packages" />
       <select id="category" aria-label="Filter by type of change">

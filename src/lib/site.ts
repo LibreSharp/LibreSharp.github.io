@@ -3,6 +3,7 @@ export const SITE = {
   url: "https://libresharp.github.io",
   repo: "https://github.com/LibreSharp/LibreSharp.github.io",
   org: "https://github.com/LibreSharp",
+  saasStarter: "https://libresharp.github.io/saas-starter/",
   description:
     "A free list of .NET packages that moved from open source to commercial or paid models, and the free alternatives you can use instead.",
 };

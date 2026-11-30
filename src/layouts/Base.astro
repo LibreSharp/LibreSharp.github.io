@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/inter";
 import { SITE } from "../lib/site";
 import "../styles/global.css";
 
@@ -12,6 +13,19 @@ const fullTitle = title
   ? `${title} | LibreSharp`
   : "LibreSharp: free alternatives to .NET packages that went commercial";
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const nav = [
+  { href: "/", label: "Packages" },
+  { href: "/templates/", label: "Templates" },
+  { href: "/popular/", label: "Popular" },
+  { href: "/apps/", label: "Apps" },
+  { href: SITE.saasStarter, label: "SaaS Starter" },
+  { href: "/about/", label: "About" },
+  { href: "/contribute/", label: "Contribute" },
+];
+const path = Astro.url.pathname;
+const current = (href: string) =>
+  href.startsWith("/") && (href === "/" ? path === "/" || path.startsWith("/packages/") : path.startsWith(href));
 ---
 
 <!doctype html>
@@ -24,25 +38,36 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      // Apply a saved light/dark choice before paint. With no choice, the OS setting is used.
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="/" class="logo">Libre<span>Sharp</span></a>
-        <nav>
-          <a href="/">Packages</a>
-          <a href="/templates/">Templates</a>
-          <a href="/popular/">Popular</a>
-          <a href="/apps/">Apps</a>
-          <a href="/about/">About</a>
-          <a href="/contribute/">Contribute</a>
-          <a href={SITE.org}>GitHub</a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href) ? "page" : undefined}>{n.label}</a>)}
+          <div class="nav-tools">
+            <button type="button" class="icon-btn theme-toggle" aria-label="Switch between light and dark" title="Switch between light and dark">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1 22c-.3 0-.6 0-.9 0-5.5-.5-9.5-5.4-9-10.9.4-4.8 4.2-8.6 9-9 .4 0 .8.2 1 .5.2.3.2.8-.1 1.1-2 2.7-1.4 6.4 1.3 8.4 2.1 1.6 5 1.6 7.1 0 .3-.2.7-.3 1.1-.1.3.2.5.6.5 1-.2 2.7-1.5 5.1-3.6 6.8-1.9 1.4-4.1 2.2-6.4 2.2z" /></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zm13.4 13.5 1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1zM1 11h3v2H1v-2zm19 0h3v2h-3v-2zM4.9 20.5l-1.4-1.4 2.1-2.1 1.4 1.4-2.1 2.1zM18.4 7 17 5.6l2.1-2.1 1.4 1.4L18.4 7z" /></svg>
+            </button>
+            <a href={SITE.org} class="icon-btn" aria-label="LibreSharp on GitHub" title="LibreSharp on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3" /></svg>
+            </a>
+          </div>
         </nav>
       </div>
     </header>
@@ -62,5 +87,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </p>
       </div>
     </footer>
+    <script is:inline>
+      document.querySelector(".theme-toggle")?.addEventListener("click", () => {
+        const root = document.documentElement;
+        const dark =
+          root.dataset.theme === "dark" ||
+          (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = dark ? "light" : "dark";
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch {}
+      });
+    </script>
   </body>
 </html>
