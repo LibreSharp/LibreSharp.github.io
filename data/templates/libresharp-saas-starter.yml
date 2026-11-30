@@ -5,7 +5,7 @@ repo: https://github.com/LibreSharp/saas-starter
 license: MIT
 openSource: true
 status: active
-statusNote: Maintained by LibreSharp. First released as the WolverineFx + React template (v0.1.0, 26 November 2026); renamed the SaaS Starter in v0.4.1 (27 November 2026), which added billing and a full back office. v0.5.0 (28 November 2026) added API keys, an MCP endpoint, webhooks and notifications; v0.6.0 file storage and an optional Aspire AppHost; v0.7.0 cookie consent and terms acceptance; v0.8.0 (30 November 2026) two-factor authentication and security emails.
+statusNote: Maintained by LibreSharp. First released as the WolverineFx + React template (v0.1.0, 26 November 2026); renamed the SaaS Starter in v0.4.1 (27 November 2026), which added billing and a full back office. v0.5.0 (28 November 2026) added API keys, an MCP endpoint, webhooks and notifications; v0.6.0 file storage and an optional Aspire AppHost; v0.7.0 cookie consent and terms acceptance; v0.8.0 (30 November 2026) two-factor authentication and security emails; v0.9.0 (30 November 2026) a documentation site, a tutorial and upgrade patches between versions.
 dotnet: .NET 11
 frontend: [React (Vite, TypeScript, Tailwind, shadcn/ui)]
 database: [PostgreSQL (Marten or EF Core)]
@@ -47,7 +47,8 @@ notes:
   - "Cookie consent for Google Tag Manager (off until configured), terms and privacy policy accepted at sign-up, and a light and dark theme switch."
   - "Notifications under a bell in the header, sent by email too with a one-click unsubscribe, and a 'Download your data' export for users and organisations."
   - "Also includes event sourcing (with Marten), FluentValidation, real-time updates with SignalR, feature flags with Microsoft.FeatureManagement, React Router with pre-rendered public pages, TanStack Query, shadcn/ui with dark mode and a typed API client generated from OpenAPI."
-  - "Generated apps get a docs folder with how-to guides, and an AGENTS.md for AI coding assistants."
+  - "Generated apps get a docs folder with how-to guides, a tutorial that builds a feature from start to finish, reference pages for settings, endpoints and message handlers generated from the code, troubleshooting, and an AGENTS.md for AI coding assistants. The same docs are published as a site, with llms.txt."
+  - "Upgrading: upgrade-patch.sh generates the app at both versions with its name and options and writes the difference as a patch to apply with git apply -3, keeping the app's own changes. .saas-starter.json records the version and options."
   - "Every dependency is MIT, Apache-2.0 or the PostgreSQL licence. Stripe itself charges fees."
   - "Maintained by LibreSharp, the project behind this site."
 sources:
@@ -65,6 +66,10 @@ sources:
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.7.0
   - title: v0.8.0 release notes
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.8.0
+  - title: v0.9.0 release notes
+    url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.9.0
+  - title: Documentation
+    url: https://libresharp.github.io/saas-starter/
   - title: NuGet package
     url: https://www.nuget.org/packages/LibreSharp.Templates.SaasStarter
 checked: 2026-11-30
