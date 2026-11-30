@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { CATEGORIES } from "../lib/categories";
 import { getPackages, realAlternatives } from "../lib/data";
 import { formatDownloads, getNuGetStats } from "../lib/nuget";
-import { formatChanged } from "../lib/site";
+import { formatChanged, needsChecking } from "../lib/site";
 
 const packages = await getPackages();
 const rows = await Promise.all(
@@ -87,7 +87,7 @@ rows.sort((a, b) => b.downloadsRaw - a.downloadsRaw);
                 <td>
                   <a href={`/packages/${p.slug}/`} class="pkg-name">{p.name}</a>
                   {downloads && <div class="muted small">{downloads} downloads</div>}
-                  {!p.checked && <div class="badge badge-unchecked">Needs checking</div>}
+                  {needsChecking(p.checked) && <div class="badge badge-unchecked">Needs checking</div>}
                 </td>
                 <td>
                   <span class={`badge badge-${p.category}`}>{CATEGORIES[p.category].short}</span>

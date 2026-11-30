@@ -17,6 +17,17 @@ export function formatChanged(changed: string): string {
   return d ? `${Number(d)} ${month} ${y}` : `${month} ${y}`;
 }
 
+/** Facts checked longer ago than this are shown as due for a recheck. */
+export const RECHECK_AFTER_MONTHS = 6;
+
+/** True if an entry has never been checked, or was last checked over RECHECK_AFTER_MONTHS ago. */
+export function needsChecking(checked: string | undefined, now = new Date()): boolean {
+  if (!checked) return true;
+  const due = new Date(`${checked}T00:00:00Z`);
+  due.setUTCMonth(due.getUTCMonth() + RECHECK_AFTER_MONTHS);
+  return due < now;
+}
+
 export function isExactVersion(v: string): boolean {
   return /^\d+(\.\d+)+$/.test(v);
 }

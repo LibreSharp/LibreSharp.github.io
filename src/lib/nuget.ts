@@ -17,13 +17,18 @@ async function fetchStats(id: string): Promise<NuGetStats | null> {
   try {
     const url = `${SEARCH}?q=packageid:${encodeURIComponent(id)}&prerelease=false&semVerLevel=2.0.0&take=1`;
     const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`[nuget] ${id}: HTTP ${res.status}, building without its stats`);
+      return null;
+    }
     const json = (await res.json()) as {
       data?: { id: string; version: string; totalDownloads: number }[];
     };
     const hit = json.data?.find((d) => d.id.toLowerCase() === id.toLowerCase());
+    if (!hit) console.warn(`[nuget] ${id}: not found, building without its stats`);
     return hit ? { id: hit.id, version: hit.version, totalDownloads: hit.totalDownloads } : null;
-  } catch {
+  } catch (e) {
+    console.warn(`[nuget] ${id}: ${(e as Error).message}, building without its stats`);
     return null;
   }
 }

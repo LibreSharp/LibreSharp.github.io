@@ -7,6 +7,7 @@ export const GET: APIRoute = async () => {
   const templates = await getTemplates();
   return Response.json({
     name: "LibreSharp: free .NET templates compared",
+    schemaVersion: 1,
     license: "CC-BY-4.0",
     source: SITE.repo,
     page: `${SITE.url}/templates/`,

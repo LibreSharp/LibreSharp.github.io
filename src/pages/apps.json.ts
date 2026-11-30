@@ -7,6 +7,7 @@ export const GET: APIRoute = async () => {
   const apps = await getApps();
   return Response.json({
     name: "LibreSharp: open source apps built with .NET",
+    schemaVersion: 1,
     license: "CC-BY-4.0",
     source: SITE.repo,
     page: `${SITE.url}/apps/`,

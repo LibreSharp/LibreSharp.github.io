@@ -4,7 +4,7 @@ import Base from "../../layouts/Base.astro";
 import { ALTERNATIVE_KINDS, CATEGORIES } from "../../lib/categories";
 import { getPackages } from "../../lib/data";
 import { formatDownloads, getNuGetStats } from "../../lib/nuget";
-import { formatChanged, isExactVersion, SITE } from "../../lib/site";
+import { formatChanged, isExactVersion, needsChecking, SITE } from "../../lib/site";
 import type { Package } from "../../lib/types";
 
 export const getStaticPaths = (async () => {
@@ -26,8 +26,10 @@ const pin = `<PackageReference Include="${p.nuget[0]}" Version="[${p.lastFreeVer
     <p>
       <span class={`badge badge-${p.category}`}>{category.label}</span>{" "}
       {
-        p.checked ? (
+        p.checked && !needsChecking(p.checked) ? (
           <span class="muted small">Facts checked {formatChanged(p.checked)}</span>
+        ) : p.checked ? (
+          <span class="badge badge-unchecked">Last checked {formatChanged(p.checked)}, due for a recheck</span>
         ) : (
           <span class="badge badge-unchecked">Needs checking</span>
         )

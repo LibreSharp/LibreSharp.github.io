@@ -28,7 +28,7 @@ Create `data/packages/<slug>.yml`. The slug must match the file name and use low
 | `security` | no | List of `id`, `url`, `text` for known vulnerabilities in the last free version |
 | `alternatives` | yes | List of `name`, `kind` (`fork`, `replacement`, `built-in`, `pin`, `pay`), `url`, `nuget`, `license`, `note` |
 | `sources` | yes | List of `title`, `url`. Prefer the project's own licence or announcement |
-| `checked` | no | `YYYY-MM-DD` you confirmed the facts against the sources. Leave out if you haven't |
+| `checked` | no | `YYYY-MM-DD` you confirmed the facts against the sources. Leave out if you haven't. Entries checked over 6 months ago show as due for a recheck |
 
 ## Adding a template
 

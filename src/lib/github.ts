@@ -15,10 +15,14 @@ async function fetchStars(repo: string): Promise<number | null> {
       headers,
       signal: AbortSignal.timeout(15000),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.warn(`[github] ${repo}: HTTP ${res.status}, building without its star count`);
+      return null;
+    }
     const json = (await res.json()) as { stargazers_count?: number };
     return json.stargazers_count ?? null;
-  } catch {
+  } catch (e) {
+    console.warn(`[github] ${repo}: ${(e as Error).message}, building without its star count`);
     return null;
   }
 }
