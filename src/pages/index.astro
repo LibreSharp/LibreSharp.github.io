@@ -9,13 +9,17 @@ const packages = await getPackages();
 const rows = await Promise.all(
   packages.map(async (p) => {
     const stats = await getNuGetStats(p.nuget[0]);
-    const alts = realAlternatives(p).map((a) => a.name);
+    const alts = realAlternatives(p).map((a) => ({
+      name: a.name,
+      // Link to the repo, or to NuGet when there is no repo. Built-in features stay plain text.
+      href: a.url ?? (a.nuget ? `https://www.nuget.org/packages/${a.nuget}` : undefined),
+    }));
     return {
       p,
       alts,
       downloads: stats ? formatDownloads(stats.totalDownloads) : null,
       downloadsRaw: stats?.totalDownloads ?? 0,
-      search: [p.name, ...p.nuget, ...alts, p.newModel].join(" ").toLowerCase(),
+      search: [p.name, ...p.nuget, ...alts.map((a) => a.name), p.newModel].join(" ").toLowerCase(),
     };
   }),
 );
@@ -93,7 +97,14 @@ rows.sort((a, b) => b.downloadsRaw - a.downloadsRaw);
                   {/^\d/.test(p.lastFreeVersion) ? <code>{p.lastFreeVersion}</code> : p.lastFreeVersion}
                 </td>
                 <td class="nowrap">{formatChanged(p.changed)}</td>
-                <td>{alts.join(", ")}</td>
+                <td>
+                  {alts.map((a, i) => (
+                    <>
+                      {i > 0 && ", "}
+                      {a.href ? <a href={a.href}>{a.name}</a> : a.name}
+                    </>
+                  ))}
+                </td>
               </tr>
             ))
           }
