@@ -5,7 +5,7 @@ repo: https://github.com/LibreSharp/saas-starter
 license: MIT
 openSource: true
 status: active
-statusNote: Maintained by LibreSharp. First released as the WolverineFx + React template (v0.1.0, 26 November 2026); renamed the SaaS Starter in v0.4.1 (27 November 2026), which added billing and a full back office. v0.5.0 (28 November 2026) added API keys, an MCP endpoint, webhooks and notifications; v0.6.0 file storage and an optional Aspire AppHost; v0.7.0 cookie consent and terms acceptance; v0.8.0 (30 November 2026) two-factor authentication and security emails; v0.9.0 (30 November 2026) a documentation site, a tutorial and upgrade patches between versions.
+statusNote: Maintained by LibreSharp. First released as the WolverineFx + React template (v0.1.0, 26 November 2026); renamed the SaaS Starter in v0.4.1 (27 November 2026), which added billing and a full back office. v0.5.0 (28 November 2026) added API keys, an MCP endpoint, webhooks and notifications; v0.6.0 file storage and an optional Aspire AppHost; v0.7.0 cookie consent and terms acceptance; v0.8.0 (30 November 2026) two-factor authentication and security emails; v0.9.0 (30 November 2026) a documentation site, a tutorial and upgrade patches between versions; v0.10.0 (30 November 2026) a security review against OWASP ASVS level 2, WCAG 2.2 AA accessibility, xUnit v3 and extension points for libraries, ahead of v1.0; v0.11.0 (8 December 2026) translations (Thai and Simplified Chinese included), a language and time zone for each user, and public how-to and blog pages; v0.12.0 (9 December 2026) sign-in for AI assistants at /mcp without an API key, and Integrations as a plan feature.
 dotnet: .NET 11
 frontend: [React (Vite, TypeScript, Tailwind, shadcn/ui)]
 database: [PostgreSQL (Marten or EF Core)]
@@ -16,7 +16,7 @@ summary: A free SaaS starter with organisations, plans, trials, Stripe subscript
 features:
   auth:
     status: yes
-    note: "ASP.NET Core Identity with JWT and rotating refresh tokens (in an HttpOnly cookie for browsers), email confirmation, lockout, roles, Google/GitHub sign-in, passkeys, two-factor authentication with an authenticator app, sessions in Settings and security emails. --Auth none leaves accounts out"
+    note: "ASP.NET Core Identity with JWT and rotating refresh tokens (in an HttpOnly cookie for browsers), email confirmation, lockout, roles, Google/GitHub sign-in, passkeys, two-factor authentication with an authenticator app, sessions in Settings and security emails. Passwords of 8 or more characters, checked against common passwords; security events in the logs. --Auth none leaves accounts out. Texts, emails and security notices in the person's own language"
   multiTenancy:
     status: yes
     note: "Organisations as Wolverine tenants, kept apart by Marten's conjoined tenancy or an EF Core query filter; Owner, Admin and Member roles, email invitations and a switcher. --Auth identity leaves them out"
@@ -37,7 +37,7 @@ features:
     note: "Container publishing and a production Docker Compose with PostgreSQL and Caddy (automatic HTTPS), with a guide for a small VPS. Pre-generated Wolverine code, health checks and OpenTelemetry"
   tests:
     status: yes
-    note: "xUnit, Alba and Testcontainers against a real Postgres, Vitest client tests and Playwright end-to-end tests. CI builds and tests all 12 option combinations"
+    note: "xUnit v3, Alba and Testcontainers against a real Postgres, Vitest client tests and Playwright end-to-end tests with axe accessibility checks. CI builds and tests all 12 option combinations"
 notes:
   - "Formerly the LibreSharp WolverineFx + React template (LibreSharp.Templates.WolverineFxReact, dotnet new wolverine-react). That package is deprecated; uninstall it and install LibreSharp.Templates.SaasStarter."
   - "--Persistence defaults to marten; --Persistence efcore uses Entity Framework Core instead. --Aspire true adds an Aspire AppHost for development."
@@ -49,7 +49,11 @@ notes:
   - "Also includes event sourcing (with Marten), FluentValidation, real-time updates with SignalR, feature flags with Microsoft.FeatureManagement, React Router with pre-rendered public pages, TanStack Query, shadcn/ui with dark mode and a typed API client generated from OpenAPI."
   - "Generated apps get a docs folder with how-to guides, a tutorial that builds a feature from start to finish, reference pages for settings, endpoints and message handlers generated from the code, troubleshooting, and an AGENTS.md for AI coding assistants. The same docs are published as a site, with llms.txt."
   - "Upgrading: upgrade-patch.sh generates the app at both versions with its name and options and writes the difference as a patch to apply with git apply -3, keeping the app's own changes. .saas-starter.json records the version and options."
-  - "Every dependency is MIT, Apache-2.0 or the PostgreSQL licence. Stripe itself charges fees."
+  - "Security reviewed against OWASP ASVS level 2, requirement by requirement, in the app's docs/asvs.md. Every page meets WCAG 2.2 AA in light and dark themes."
+  - "AI assistants (Claude, ChatGPT) are added to /mcp by its address alone: the app is its own OAuth 2.1 authorization server (dynamic client registration, PKCE, rotating refresh tokens, revocation), with a consent page and a Connected apps list in Settings. Tokens are opaque, stored as hashes and end with a person's sessions. Integrations are a plan feature, and an owner can turn off AI assistants for their organisation. --Auth saas only."
+  - "Translations on the client (react-i18next) and the server, with Thai and Simplified Chinese included as a start for a native speaker to review, a language switch, and a language and time zone saved in each user's preferences. Public how-to and blog pages are Markdown files, pre-rendered with search engine tags, structured data and an RSS feed."
+  - "Extension points for libraries built on the template: a tenant resolver, extra sitemap pages, and plan features and limits."
+  - "Every dependency of the app is MIT, Apache-2.0 or the PostgreSQL licence; the end-to-end tests also use @axe-core/playwright (MPL-2.0). Stripe itself charges fees."
   - "Maintained by LibreSharp, the project behind this site."
 sources:
   - title: README
@@ -68,8 +72,14 @@ sources:
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.8.0
   - title: v0.9.0 release notes
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.9.0
+  - title: v0.10.0 release notes
+    url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.10.0
+  - title: v0.11.0 release notes
+    url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.11.0
+  - title: v0.12.0 release notes
+    url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.12.0
   - title: Documentation
     url: https://libresharp.github.io/saas-starter/
   - title: NuGet package
     url: https://www.nuget.org/packages/LibreSharp.Templates.SaasStarter
-checked: 2026-11-30
+checked: 2026-12-09
