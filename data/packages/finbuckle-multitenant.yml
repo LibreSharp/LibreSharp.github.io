@@ -1,0 +1,39 @@
+slug: finbuckle-multitenant
+name: Finbuckle.MultiTenant
+nuget: [Finbuckle.MultiTenant, Finbuckle.MultiTenant.AspNetCore, Finbuckle.MultiTenant.EntityFrameworkCore, Finbuckle.MultiTenant.Abstractions]
+repo: https://github.com/Finbuckle/Finbuckle.MultiTenant
+category: maintenance-fee
+oldLicense: Apache-2.0
+newModel: Source stays Apache-2.0. Official binaries from 11.0.0 come under an Open Source Maintenance Fee EULA.
+lastFreeVersion: 10.2.0
+firstPaidVersion: 11.0.0
+changed: 2026-11-24
+freeTier: Organisations with under US$100,000 annual gross revenue are exempt, and so are those already paying the maintainers for support. The fee is paid through GitHub Sponsors. You may also build the binaries yourself from source without the EULA.
+summary: Finbuckle.MultiTenant, a multi-tenancy library for ASP.NET Core, is still Apache-2.0, but revenue-generating users of the official packages from 11.0.0 are asked to pay a maintenance fee.
+notes:
+  - Release builds that use 11.0.0 show warning FBMT0001 until you accept the EULA in your project file.
+  - Version 11.0.0 targets .NET 11 only, so projects on .NET 10 or earlier stay on 10.x anyway.
+alternatives:
+  - name: Pin 10.2.0
+    kind: pin
+    note: Stays Apache-2.0, with no maintenance fee.
+  - name: Build from source
+    kind: fork
+    url: https://github.com/Finbuckle/Finbuckle.MultiTenant
+    license: Apache-2.0
+    note: The fee covers only the official binaries. The EULA allows you to compile your own.
+  - name: EF Core global query filters
+    kind: built-in
+    note: For simple shared-database tenancy, resolve the tenant in middleware and filter by tenant ID with a global query filter.
+  - name: Pay the fee
+    kind: pay
+    note: The fee supports the maintainer and keeps Finbuckle.MultiTenant open source.
+sources:
+  - title: Finbuckle.MultiTenant 11.0.0 licence on NuGet
+    url: https://www.nuget.org/packages/Finbuckle.MultiTenant/11.0.0/License
+  - title: Finbuckle.MultiTenant 10.2.0 on NuGet
+    url: https://www.nuget.org/packages/Finbuckle.MultiTenant/10.2.0
+  - title: Finbuckle.MultiTenant on GitHub
+    url: https://github.com/Finbuckle/Finbuckle.MultiTenant
+  - title: Finbuckle on GitHub Sponsors
+    url: https://github.com/sponsors/Finbuckle

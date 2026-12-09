@@ -9,12 +9,12 @@ lastFreeVersion: 4.1.x
 changed: 2009
 summary: From version 5, iText is AGPL, which means you must open source your whole application (including web apps) or buy a commercial licence. Version 4.1.x was the last LGPL release.
 alternatives:
-  - name: PDFsharp and MigraDoc
+  - name: FreePDF
     kind: replacement
-    url: https://github.com/empira/PDFsharp
-    nuget: PDFsharp-MigraDoc
+    url: https://github.com/io7/FreePDF
+    nuget: io7.FreePDF
     license: MIT
-    note: MIT-licensed PDF creation library.
+    note: MIT-licensed continuation of PDFsharp and MigraDoc for PDF creation. PDFsharp itself is AGPL or commercial from 6.5.0.
   - name: PdfPig
     kind: replacement
     url: https://github.com/UglyToad/PdfPig

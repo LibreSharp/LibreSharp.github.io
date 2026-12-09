@@ -10,6 +10,12 @@ changed: 2020-10
 freeTier: Duende offers a free Community Edition for smaller organisations. Check its current terms.
 summary: IdentityServer4 was replaced by the commercial Duende IdentityServer. IdentityServer4 itself is no longer maintained.
 alternatives:
+  - name: Open.IdentityServer
+    kind: fork
+    url: https://github.com/RockSolidKnowledge/Open.IdentityServer
+    nuget: Open.IdentityServer
+    license: Apache-2.0
+    note: Maintained continuation of the IdentityServer4 code by Rock Solid Knowledge, with migration guides from IdentityServer4 and Duende.
   - name: OpenIddict
     kind: replacement
     url: https://github.com/openiddict/openiddict-core

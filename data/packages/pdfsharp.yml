@@ -1,0 +1,51 @@
+slug: pdfsharp
+name: PDFsharp and MigraDoc
+nuget: [PDFsharp, PDFsharp-MigraDoc, PDFsharp-GDI, PDFsharp-WPF, PDFsharp-MigraDoc-GDI, PDFsharp-MigraDoc-WPF]
+repo: https://github.com/empira/PDFsharp
+category: relicensed
+oldLicense: MIT
+newModel: Dual licence from 6.5.0, AGPL-3.0 or a paid commercial licence
+lastFreeVersion: 6.2.4
+firstPaidVersion: 6.5.0
+changed: 2026-10-14
+freeTier: Free under the AGPL, which in practice means your own project must also be AGPL. Closed-source use needs the commercial licence, a one-off €750 perpetual licence (excluding VAT) at the time of writing.
+summary: From 6.5.0, PDFsharp and MigraDoc are AGPL or commercial instead of MIT. The change came in a minor version, so an automatic update from 6.2.x can bring in the new licence. Release 6.2.4 is the last MIT release.
+notes:
+  - empira says PDFsharp will remain open source, and other PDFsharp projects, such as the samples, stay MIT.
+  - Version 7.0.0 Preview 2 and later are also dual-licensed.
+alternatives:
+  - name: FreePDF
+    kind: fork
+    url: https://github.com/io7/FreePDF
+    nuget: io7.FreePDF
+    license: MIT
+    note: Community continuation of the MIT-licensed PDFsharp 6.2.4 and MigraDoc code, not affiliated with empira. Use io7.FreePDF.Layout for MigraDoc.
+  - name: HTML to PDF with Playwright
+    kind: replacement
+    url: https://github.com/microsoft/playwright-dotnet
+    nuget: Microsoft.Playwright
+    license: Apache-2.0
+    note: Render an HTML page in a headless browser and print it to PDF.
+  - name: PdfPig
+    kind: replacement
+    url: https://github.com/UglyToad/PdfPig
+    nuget: PdfPig
+    license: Apache-2.0
+    note: For reading and extracting text from PDFs, not for layout.
+  - name: Pin 6.2.4
+    kind: pin
+    note: Stays MIT, but gets no further fixes from empira.
+  - name: Buy a commercial licence
+    kind: pay
+    note: A one-off perpetual licence that includes updates for the 6.5.x and 7.0.x release lines.
+sources:
+  - title: PDFsharp licence (docs)
+    url: https://docs.pdfsharp.net/General/License/License.html
+  - title: PDFsharp 6.5.0 release announcement
+    url: https://github.com/empira/PDFsharp/discussions/413
+  - title: PDFsharp 6.5.0 licence on NuGet
+    url: https://www.nuget.org/packages/PDFsharp/6.5.0/License
+  - title: PDFsharp pricing
+    url: https://pdfsharp.com/Pricing
+  - title: FreePDF on GitHub
+    url: https://github.com/io7/FreePDF
