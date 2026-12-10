@@ -8,7 +8,7 @@ Use the "Edit this page on GitHub" link at the bottom of any package page, or ed
 
 ## Adding a package
 
-Create `data/packages/<slug>.yml`. The slug must match the file name and use lowercase letters, numbers and dashes. See any existing file, or the template on the [Contribute page](https://libresharp.github.io/contribute/).
+Create `data/packages/<slug>.yml`. The slug must match the file name and use lowercase letters, numbers and dashes. See any existing file, or the template on the [Contribute page](https://www.libresharp.org/contribute/).
 
 | Field | Required | Notes |
 |---|---|---|

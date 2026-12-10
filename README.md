@@ -1,6 +1,6 @@
 # LibreSharp
 
-**[libresharp.github.io](https://libresharp.github.io)**: a free list of .NET packages that moved from open source to commercial or paid models, and the free alternatives you can use instead.
+**[www.libresharp.org](https://www.libresharp.org)**: a free list of .NET packages that moved from open source to commercial or paid models, and the free alternatives you can use instead.
 
 LibreSharp is a non-profit, community project. We respect maintainers: open source maintenance is real work, and if a paid licence is right for your team, buy it. This list exists so everyone knows their options.
 
@@ -9,7 +9,7 @@ LibreSharp is a non-profit, community project. We respect maintainers: open sour
 - A searchable list of affected packages: what changed, when, the last free version, and free alternatives (community forks, replacements, and features built into .NET).
 - A page per package with sources, security notes and a version-pinning snippet.
 - A Popular page: the 100 most downloaded community .NET open source projects, with licences, activity and sponsor links. Built by `scripts/update-popular.mjs` (settings in `data/popular-config.yml`), refreshed weekly.
-- Open data: [`/packages.json`](https://libresharp.github.io/packages.json) and [`/llms.txt`](https://libresharp.github.io/llms.txt) for AI coding assistants, plus `/templates.json`, `/popular.json` and `/apps.json`. Each has a `schemaVersion` (now 1), raised when a field is removed or changes meaning.
+- Open data: [`/packages.json`](https://www.libresharp.org/packages.json) and [`/llms.txt`](https://www.libresharp.org/llms.txt) for AI coding assistants, plus `/templates.json`, `/popular.json` and `/apps.json`. Each has a `schemaVersion` (now 1), raised when a field is removed or changes meaning.
 
 ## Contributing
 

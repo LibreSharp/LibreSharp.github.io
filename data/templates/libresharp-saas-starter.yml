@@ -1,6 +1,6 @@
 slug: libresharp-saas-starter
 name: SaaS Starter (LibreSharp)
-url: https://libresharp.github.io/saas-starter/
+url: https://www.libresharp.org/saas-starter/
 repo: https://github.com/LibreSharp/saas-starter
 license: MIT
 openSource: true
@@ -80,7 +80,7 @@ sources:
   - title: v0.13.0 release notes
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.13.0
   - title: Documentation
-    url: https://libresharp.github.io/saas-starter/
+    url: https://www.libresharp.org/saas-starter/
   - title: NuGet package
     url: https://www.nuget.org/packages/LibreSharp.Templates.SaasStarter
 checked: 2026-12-10
