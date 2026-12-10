@@ -5,14 +5,14 @@ repo: https://github.com/LibreSharp/saas-starter
 license: MIT
 openSource: true
 status: active
-statusNote: Maintained by LibreSharp. First released as the WolverineFx + React template (v0.1.0, 26 November 2026); renamed the SaaS Starter in v0.4.1 (27 November 2026), which added billing and a full back office. v0.5.0 (28 November 2026) added API keys, an MCP endpoint, webhooks and notifications; v0.6.0 file storage and an optional Aspire AppHost; v0.7.0 cookie consent and terms acceptance; v0.8.0 (30 November 2026) two-factor authentication and security emails; v0.9.0 (30 November 2026) a documentation site, a tutorial and upgrade patches between versions; v0.10.0 (30 November 2026) a security review against OWASP ASVS level 2, WCAG 2.2 AA accessibility, xUnit v3 and extension points for libraries, ahead of v1.0; v0.11.0 (8 December 2026) translations (Thai and Simplified Chinese included), a language and time zone for each user, and public how-to and blog pages; v0.12.0 (9 December 2026) sign-in for AI assistants at /mcp without an API key, and Integrations as a plan feature.
+statusNote: Maintained by LibreSharp. First released as the WolverineFx + React template (v0.1.0, 26 November 2026); renamed the SaaS Starter in v0.4.1 (27 November 2026), which added billing and a full back office. v0.5.0 (28 November 2026) added API keys, an MCP endpoint, webhooks and notifications; v0.6.0 file storage and an optional Aspire AppHost; v0.7.0 cookie consent and terms acceptance; v0.8.0 (30 November 2026) two-factor authentication and security emails; v0.9.0 (30 November 2026) a documentation site, a tutorial and upgrade patches between versions; v0.10.0 (30 November 2026) a security review against OWASP ASVS level 2, WCAG 2.2 AA accessibility, xUnit v3 and extension points for libraries, ahead of v1.0; v0.11.0 (8 December 2026) translations (Thai and Simplified Chinese included), a language and time zone for each user, and public how-to and blog pages; v0.12.0 (9 December 2026) sign-in for AI assistants at /mcp without an API key, and Integrations as a plan feature; v0.13.0 (10 December 2026) a log of what AI assistants did, and Wolverine's shorter handler style in the example feature and tutorial.
 dotnet: .NET 11
 frontend: [React (Vite, TypeScript, Tailwind, shadcn/ui)]
 database: [PostgreSQL (Marten or EF Core)]
 install: |
   dotnet new install LibreSharp.Templates.SaasStarter
   dotnet new saas-starter -n MyApp
-summary: A free SaaS starter with organisations, plans, trials, Stripe subscriptions and a back office, on a Wolverine backend and a React front end in one deployable ASP.NET Core host. Wolverine also covers the jobs often given to MediatR and MassTransit (in-process messaging, a message bus and a transactional outbox). Deploys with Docker Compose to a cheap VPS, using only free, open source packages.
+summary: A free SaaS starter with organisations, plans, trials, Stripe subscriptions and a back office, plus API keys, webhooks and an MCP endpoint AI assistants can sign in to, on a Wolverine backend and a React front end in one deployable ASP.NET Core host. Wolverine also covers the jobs often given to MediatR and MassTransit (in-process messaging, a message bus and a transactional outbox). Deploys with Docker Compose to a cheap VPS, using only free, open source packages.
 features:
   auth:
     status: yes
@@ -42,7 +42,7 @@ notes:
   - "Formerly the LibreSharp WolverineFx + React template (LibreSharp.Templates.WolverineFxReact, dotnet new wolverine-react). That package is deprecated; uninstall it and install LibreSharp.Templates.SaasStarter."
   - "--Persistence defaults to marten; --Persistence efcore uses Entity Framework Core instead. --Aspire true adds an Aspire AppHost for development."
   - "--Auth defaults to saas (organisations and billing); --Auth identity gives accounts without organisations, and --Auth none neither."
-  - "Integrations with --Auth saas: API keys with scopes and rate limits, an MCP endpoint so AI assistants can use the app, signed outgoing webhooks with retries and a delivery log, incoming webhooks, and encrypted secrets per organisation."
+  - "Integrations with --Auth saas: API keys with scopes and rate limits, an MCP endpoint so AI assistants can use the app, with a log of every tool call for owners and admins, signed outgoing webhooks with retries and a delivery log, incoming webhooks, and encrypted secrets per organisation."
   - "File storage on local disk, any S3-compatible store or Azure Blob Storage, with signed upload and download URLs, file attachments on Todos, profile pictures and organisation logos."
   - "Cookie consent for Google Tag Manager (off until configured), terms and privacy policy accepted at sign-up, and a light and dark theme switch."
   - "Notifications under a bell in the header, sent by email too with a one-click unsubscribe, and a 'Download your data' export for users and organisations."
@@ -78,8 +78,10 @@ sources:
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.11.0
   - title: v0.12.0 release notes
     url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.12.0
+  - title: v0.13.0 release notes
+    url: https://github.com/LibreSharp/saas-starter/releases/tag/v0.13.0
   - title: Documentation
     url: https://libresharp.github.io/saas-starter/
   - title: NuGet package
     url: https://www.nuget.org/packages/LibreSharp.Templates.SaasStarter
-checked: 2026-12-09
+checked: 2026-12-10
